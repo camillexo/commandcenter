@@ -345,6 +345,12 @@ pre.code{background:#2A261F;color:#EFE8D6;border-radius:12px;padding:12px;font-s
 .work h2{font-size:26px;margin:4px 0 8px;font-weight:600}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--paper);padding:9px 17px;border-radius:999px;font-size:13.5px;opacity:0;transition:.3s;pointer-events:none;z-index:60;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* custom pages */
+#tab-page .pagebar{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;font-size:12.5px;color:var(--muted)}
+#tab-page iframe{width:100%;border:0;display:block;border-radius:20px;background:transparent;min-height:70vh}
+.tabs .tab-custom{font-size:13.5px}
+.pedit{display:grid;grid-template-columns:1fr 1.2fr auto auto;gap:6px;margin-bottom:5px}
+.pedit input{font-size:13px;padding:6px 8px}
 footer{margin-top:20px;text-align:center;font-size:11.5px;color:var(--muted)}
 </style>
 </head>
@@ -353,9 +359,7 @@ footer{margin-top:20px;text-align:center;font-size:11.5px;color:var(--muted)}
   <header class="top">
     <div class="brand"><span class="dot">◐</span><span id="brandName">Command Center</span></div>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="home" aria-selected="true">Home</button>
-      <button role="tab" data-tab="content" aria-selected="false">Content</button>
-      <button role="tab" data-tab="work" aria-selected="false">Work</button>
+
     </nav>
     <div class="tools">
       <button class="chip-btn" id="exportBtn" title="Download all your data as JSON">⤓ Export</button>
@@ -546,6 +550,11 @@ footer{margin-top:20px;text-align:center;font-size:11.5px;color:var(--muted)}
     </section>
   </main>
 
+  <main id="tab-page" class="hidden">
+    <div class="pagebar"><span id="pageTitle"></span><a id="pageOpen" class="link" target="_blank" rel="noopener">Open full screen ↗</a></div>
+    <div id="pageFrames"></div>
+  </main>
+
   <footer>Saved automatically in this browser · Export a backup now and then for safekeeping</footer>
 </div>
 
@@ -593,7 +602,7 @@ function defaults(){
   const t=todayStr();
   return {
     version:2,
-    settings:{name:"Camille",tab:"home",calUrl:"",calToken:"",showBlocks:true,breath:"box",habView:"day"},
+    settings:{name:"Camille",tab:"home",pages:[{id:"portugal",name:"Portugal 🇵🇹",src:"portugal.html"}],calUrl:"",calToken:"",showBlocks:true,breath:"box",habView:"day"},
     goals:[{id:uid(),title:"30th birthday trip to Portugal",emoji:"🇵🇹",img:"",target:"2027-07-01",cur:0,goal:0,unit:"$",note:""}],
     twy:{name:"Q1 2027",start:"2027-01-04",goals:[]},
     top3:{date:t,items:[{text:"",done:false},{text:"",done:false},{text:"",done:false}]},
@@ -648,10 +657,42 @@ $("#dlgClose").onclick=()=>dlg.close();
 $("#dlgForm").addEventListener("submit",e=>{e.preventDefault();if(!dlgSave||dlgSave(e.target)!==false)dlg.close()});
 
 /* ---------- tabs ---------- */
-function setTab(t){S.settings.tab=t;save();
+const BUILTIN=[["home","Home"],["content","Content"],["work","Work"]];
+const pages=()=>Array.isArray(S.settings.pages)?S.settings.pages:[];
+function renderTabs(){
+  $(".tabs").innerHTML=BUILTIN.map(([k,l])=>`<button role="tab" data-tab="${k}">${l}</button>`).join("")+
+    pages().map(p=>`<button role="tab" class="tab-custom" data-tab="p:${esc(p.id)}">${esc(p.name)}</button>`).join("");
+  $$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===S.settings.tab));
+}
+$(".tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b)setTab(b.dataset.tab)});
+function fitFrame(fr){try{const d=fr.contentDocument;if(!d||!d.body)throw 0;
+  const fit=()=>{fr.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"};fit();
+  if(fr._ro)fr._ro.disconnect();fr._ro=new ResizeObserver(fit);fr._ro.observe(d.body);setTimeout(fit,600);setTimeout(fit,2000)}
+  catch(e){fr.style.height="85vh"}}
+function showPage(id){
+  const p=pages().find(x=>x.id===id);if(!p)return false;
+  $("#pageTitle").textContent=p.name;$("#pageOpen").href=p.src;
+  let fr=$(`#pageFrames iframe[data-id="${CSS.escape(id)}"]`);
+  if(fr&&fr.dataset.src!==p.src){fr.remove();fr=null}
+  if(!fr){fr=document.createElement("iframe");fr.dataset.id=id;fr.dataset.src=p.src;fr.title=p.name;fr.loading="eager";
+    fr.addEventListener("load",()=>fitFrame(fr));fr.src=p.src;$("#pageFrames").appendChild(fr)}
+  $$("#pageFrames iframe").forEach(f=>f.classList.toggle("hidden",f!==fr));
+  return true;
+}
+function setTab(t,fromHash){
+  if(t&&t.startsWith("p:")&&!pages().some(p=>"p:"+p.id===t))t="home";
+  if(!BUILTIN.some(([k])=>k===t)&&!(t||"").startsWith("p:"))t="home";
+  S.settings.tab=t;save();
   $$(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
-  ["home","content","work"].forEach(n=>$("#tab-"+n).classList.toggle("hidden",n!==t))}
-$$(".tabs button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+  const isPage=t.startsWith("p:");
+  ["home","content","work"].forEach(n=>$("#tab-"+n).classList.toggle("hidden",n!==t));
+  $("#tab-page").classList.toggle("hidden",!isPage);
+  if(isPage)showPage(t.slice(2));
+  const h="#"+(isPage?t.slice(2):t);
+  if(!fromHash&&location.hash!==h)history.replaceState(null,"",h);
+}
+window.addEventListener("hashchange",()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+  setTab(BUILTIN.some(([k])=>k===h)?h:"p:"+h,true)});
 
 /* ================= GREETING ================= */
 const MESSAGES=["Small and consistent beats big and someday.","You don't need more motivation. You need the next five minutes.",
@@ -899,6 +940,10 @@ function settingsModal(){
   const tok=S.settings.calToken||Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");
   openModal({title:"Settings",
     body:`<label class="fld"><span>Your name</span><input type="text" name="name" value="${esc(S.settings.name)}"></label>
+      <div class="label" style="margin:14px 0 6px">🗂 Pages · extra tabs</div>
+      <p class="sub" style="margin:0 0 6px">Upload a page's HTML file to the same GitHub folder as this dashboard, then add it here by file name (or paste a full https link). Home, Content and Work are built in.</p>
+      <div id="prows">${pages().map(pageRow).join("")}</div>
+      <button type="button" class="btn btn--ghost btn--sm" id="padd" style="margin-bottom:6px">+ Add page</button>
       <div class="label" style="margin:14px 0 6px">📅 Google Calendar · live “Right now & up next”</div>
       <label class="fld"><span>Web app URL</span><input type="url" name="calUrl" value="${esc(S.settings.calUrl)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
       <label class="fld"><span>Secret token</span><input type="text" name="calToken" value="${esc(tok)}"></label>
@@ -913,15 +958,30 @@ function settingsModal(){
       <div class="row" style="justify-content:flex-end;margin-bottom:6px"><button type="button" class="btn btn--ghost btn--sm" id="copyCode">Copy code</button></div>
       <pre class="code" id="codeBlock"></pre>
       <p class="sub">Only someone with both the URL and your token can read the feed. Keep them private, and don't commit them to a public GitHub repo — they're stored only in this browser.</p></details>`,
-    onOpen:()=>{$("#codeBlock").textContent=APPS_SCRIPT.replace("PASTE-YOUR-SECRET-HERE",tok);
+    onOpen:()=>{
+      $("#prows").addEventListener("click",e=>{const r=e.target.closest(".pedit");if(!r)return;
+        if(e.target.dataset.rm!==undefined)r.remove();
+        if(e.target.dataset.up!==undefined&&r.previousElementSibling)r.parentNode.insertBefore(r,r.previousElementSibling)});
+      $("#padd").onclick=()=>{$("#prows").insertAdjacentHTML("beforeend",pageRow({id:"",name:"",src:""}));$$("#prows .pedit input[name=pn]").pop().focus()};
+      $("#codeBlock").textContent=APPS_SCRIPT.replace("PASTE-YOUR-SECRET-HERE",tok);
       $("#copyCode").onclick=()=>{navigator.clipboard.writeText($("#codeBlock").textContent).then(()=>toast("Code copied — paste it into Apps Script."),()=>toast("Select the code and copy it manually."))}},
-    onSave:f=>{const url=f.calUrl.value.trim();
+    onSave:f=>{
+      const used=new Set(BUILTIN.map(b=>b[0])),newPages=[];let bad="";
+      $$("#prows .pedit").forEach(r=>{const name=r.querySelector("[name=pn]").value.trim(),src=r.querySelector("[name=ps]").value.trim();
+        if(!name&&!src)return;if(!name||!src){bad="Each page needs both a tab name and a file name or link.";return}
+        if(!/^(https:\/\/|[\w.\-\/]+\.html?(#.*)?$)/i.test(src)||/^javascript:/i.test(src)){bad=`“${src}” should be a file name like portugal.html or a full https:// link.`;return}
+        let id=r.dataset.id||name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"page";
+        let base=id,n=2;while(used.has(id))id=base+"-"+n++;used.add(id);newPages.push({id,name,src})});
+      if(bad){alert(bad);return false}
+      S.settings.pages=newPages;renderTabs();setTab(S.settings.tab);
+      const url=f.calUrl.value.trim();
       if(url&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){alert("That doesn't look like an Apps Script web app URL (it should start with https://script.google.com/).");return false}
       const changed=url!==S.settings.calUrl||f.calToken.value.trim()!==S.settings.calToken;
       S.settings.name=f.name.value.trim()||"Camille";S.settings.calUrl=url;S.settings.calToken=f.calToken.value.trim();
       if(changed)S.cal={date:null,events:[],fetchedAt:null,error:null};
       save();renderGreeting();renderDay();if(url&&changed)syncCal(true)}});
 }
+const pageRow=p=>`<div class="pedit" data-id="${esc(p.id)}"><input type="text" name="pn" value="${esc(p.name)}" placeholder="Tab name, e.g. Portugal 🇵🇹"><input type="text" name="ps" value="${esc(p.src)}" placeholder="portugal.html"><button type="button" class="x" data-up title="Move left">↑</button><button type="button" class="x" data-rm title="Remove tab">×</button></div>`;
 $("#settingsBtn").onclick=settingsModal;
 
 /* ================= BRAIN DUMP → TASKS ================= */
@@ -1352,7 +1412,8 @@ $("#importFile").addEventListener("change",e=>{const file=e.target.files[0];if(!
 
 /* ================= INIT ================= */
 function init(){
-  rolloverTop3();pomoReset();setTab(S.settings.tab||"home");
+  rolloverTop3();pomoReset();renderTabs();
+  {const h=decodeURIComponent(location.hash.slice(1));setTab(h?(BUILTIN.some(([k])=>k===h)?h:"p:"+h):(S.settings.tab||"home"),true)}
   $("#bPattern").value=S.settings.breath||"box";
   showMsg(false);renderGreeting();renderGoals();renderTop3();renderDay();renderJustCap();renderTasks();
   if(S.pomo.running){if(remaining()<=0)complete();else startTick()}renderPomo();
