@@ -345,6 +345,100 @@ pre.code{background:#2A261F;color:#EFE8D6;border-radius:12px;padding:12px;font-s
 .work h2{font-size:26px;margin:4px 0 8px;font-weight:600}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--paper);padding:9px 17px;border-radius:999px;font-size:13.5px;opacity:0;transition:.3s;pointer-events:none;z-index:60;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* work tab */
+.work-grid{grid-template-columns:5fr 4fr 3fr;grid-template-areas:"whead whead wlinks" "wrhythm wrhythm wlinks" "wboard wboard wboard" "wgoals wgoals wcrm" "wwrap wwrap wwrap"}
+#w-head{grid-area:whead} #w-links{grid-area:wlinks} #w-rhythm{grid-area:wrhythm} #w-board{grid-area:wboard}
+#w-goals{grid-area:wgoals} #w-crm{grid-area:wcrm} #w-wrap{grid-area:wwrap}
+@media (max-width:1100px){.work-grid{grid-template-columns:1fr 1fr;grid-template-areas:"whead whead" "wrhythm wrhythm" "wlinks wcrm" "wboard wboard" "wgoals wgoals" "wwrap wwrap"}}
+@media (max-width:700px){.work-grid{grid-template-columns:1fr;grid-template-areas:none}.work-grid>*{grid-area:auto!important}}
+#w-head .date{font-size:11.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.w-h1{font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.05;margin:4px 0 6px}
+#w-head .lead{color:var(--brown);font-size:14.5px;max-width:60ch}
+.wpill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--brown)}
+.wpill.red{background:#F4DCD3;border-color:#E9C3B5;color:#8E3B2B}
+.wpill.amber{background:var(--terra-soft);border-color:#EED4BA;color:#8E5520}
+.wpill.ok{background:#E7EAD8;border-color:#D3D8BA;color:var(--olive)}
+.qgroup{margin-bottom:8px}
+.qgroup .label{margin-bottom:4px;display:block}
+.qlinks{display:flex;flex-wrap:wrap;gap:6px}
+.qlink{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid #E2DFBE;border-radius:12px;padding:6px 10px;font-size:13px;color:var(--ink);text-decoration:none}
+.qlink:hover{border-color:var(--olive);color:var(--olive)}
+.rgrp{margin:8px 0 2px}
+.rrow{display:grid;grid-template-columns:minmax(150px,1.4fr) minmax(120px,1.3fr) 96px 120px;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid #E6D3DA;font-size:13.5px}
+.rrow .rn b{font-weight:500}
+.rrow .rn .sub{display:block;font-size:11.5px}
+.rsteps{display:flex;flex-wrap:wrap;gap:5px}
+.rstep{border:1px solid #DCC3CC;background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--brown)}
+.rstep.on{background:var(--olive);border-color:var(--olive);color:#F7F2E6}
+.rstep.on::before{content:"✓ "}
+.rdue{font-size:11.5px;text-align:center;border-radius:999px;padding:2px 8px;background:var(--card);color:var(--muted);white-space:nowrap}
+.rdue.today{background:var(--terra);color:#fff}
+.rdue.late{background:#8E3B2B;color:#fff}
+.rdue.done{background:#E7EAD8;color:var(--olive)}
+.rhist{display:flex;gap:4px;justify-content:flex-end}
+.rhist button{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--olive);background:transparent;padding:0}
+.rhist button.full{background:var(--olive)}
+.rhist button.part{background:linear-gradient(90deg,var(--olive) 50%,transparent 50%)}
+.rhist button.cur{box-shadow:0 0 0 2px var(--mauve-soft),0 0 0 3px var(--terra)}
+.rwarn{font-size:11px;color:#8E3B2B;display:block}
+@media(max-width:700px){.rrow{grid-template-columns:1fr auto}.rrow .rsteps{grid-column:1/-1;grid-row:2}.rrow .rhist{grid-column:1/-1;justify-content:flex-start}}
+.w-add{display:grid;grid-template-columns:1fr 150px 140px auto;gap:6px}
+.w-add input,.w-add select{font-size:13px;padding:6px 9px}
+@media(max-width:600px){.w-add{grid-template-columns:1fr 1fr}.w-add input[name=title]{grid-column:1/-1}}
+.lanes-wrap{overflow-x:auto}
+.lanes{display:grid;grid-template-columns:120px repeat(4,minmax(170px,1fr));gap:6px;min-width:820px}
+.lanes .lh{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brown);padding:4px 6px;display:flex;justify-content:space-between}
+.lane-name{background:var(--paper);border-radius:12px;padding:8px 10px;font-weight:600;font-size:13.5px;border:1px solid var(--line)}
+.lane-name small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.lcell{background:#F5EFE5;border-radius:12px;padding:6px;min-height:58px;border:2px dashed transparent;transition:background .15s,border-color .15s}
+.lcell.over{border-color:var(--terra);background:var(--terra-soft)}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 9px;margin-bottom:5px;cursor:grab;font-size:13px}
+.wcard.dragging{opacity:.4}
+.wcard .wm{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:11px;color:var(--muted)}
+.wcard.isdone .wt{text-decoration:line-through;color:var(--muted)}
+.dueb{border-radius:999px;padding:0 7px;background:#F2ECE1}
+.dueb.soon{background:var(--terra);color:#fff}
+.dueb.late{background:#8E3B2B;color:#fff}
+.wtable{width:100%;border-collapse:collapse;font-size:13px}
+.wtable th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:6px 5px;border-bottom:1px solid var(--line)}
+.wtable td{padding:5px;border-bottom:1px solid #F0E7DA;vertical-align:middle}
+.wtable select,.wtable input[type=date]{font-size:12px;padding:3px 6px}
+.wtable tr.grp td{background:var(--paper);font-weight:600;font-size:12px;color:var(--brown);padding:7px 6px}
+.gsec{margin-bottom:12px}
+.gsec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 112px 110px 118px auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.grow .gt{font-weight:500;font-size:13.5px}
+.grow .gm{font-size:12px;color:var(--muted)}
+.grow select{font-size:12px;padding:3px 6px}
+.grow input[type=range]{width:100%;accent-color:var(--olive)}
+.gq{display:flex;gap:3px}
+.gq button{border:1px solid var(--line);background:var(--card);border-radius:7px;font-size:10.5px;padding:2px 5px;color:var(--muted)}
+.gq button.on{background:var(--olive);color:#F7F2E6;border-color:var(--olive)}
+.gst-ontrack{color:var(--olive)} .gst-atrisk{color:#8E3B2B} .gst-done{color:var(--olive);font-weight:600}
+@media(max-width:700px){.grow{grid-template-columns:1fr 1fr}.grow>div:first-child{grid-column:1/-1}}
+.crm{width:100%;border-collapse:collapse;font-size:13px}
+.crm td{padding:6px 4px;border-bottom:1px solid #EED4BA;vertical-align:middle}
+.crm td.nm b{font-weight:500;display:block}
+.crm td.nm span{font-size:11px;color:var(--muted)}
+.crm td.ago{font-size:12px;color:var(--brown);white-space:nowrap;text-align:right}
+.crm .dot{font-size:11px}
+.crm .ping{border:1px solid #E2C9AE;background:var(--card);border-radius:999px;font-size:11px;padding:2px 8px;white-space:nowrap}
+.crm .ping:hover{border-color:var(--olive);color:var(--olive)}
+.wrap-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.wrap-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wrap-fields textarea{font-size:13px}
+@media(max-width:900px){.wrap-grid,.wrap-fields{grid-template-columns:1fr}}
+.wrap-archive{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;max-height:420px;overflow:auto}
+.wr-item{border:0;background:none;width:100%;text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);font-size:12.5px;display:block}
+.wr-item:hover{background:var(--card)}
+.wr-item b{display:block;font-size:12px}
+.wr-item.cur{background:var(--sage-soft)}
+.recedit{border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px;background:var(--card)}
+.recedit .rg{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:6px;margin-bottom:6px}
+.recedit .rg2{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:6px}
+.recedit input,.recedit select{font-size:12.5px;padding:5px 8px}
+@media(max-width:560px){.recedit .rg,.recedit .rg2{grid-template-columns:1fr 1fr}}
+
 /* custom pages */
 #tab-page .pagebar{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;font-size:12.5px;color:var(--muted)}
 #tab-page iframe{width:100%;border:0;display:block;border-radius:20px;background:transparent;min-height:70vh}
@@ -542,11 +636,77 @@ footer{margin-top:20px;text-align:center;font-size:11.5px;color:var(--muted)}
     </section>
   </main>
 
-  <main id="tab-work" class="hidden">
-    <section class="card work card--sage">
-      <div class="script">soon</div>
-      <h2>Coming in the New Year — stay tuned!</h2>
-      <p class="sub">This space is being prepared with the same care as the rest. For now, keep your rhythm at home.</p>
+  <main id="tab-work" class="grid work-grid hidden">
+    <section id="w-head" class="card card--plain">
+      <div class="date" id="wWeekLabel"></div>
+      <h1 class="w-h1">This week at work</h1>
+      <div class="lead" id="wLead"></div>
+      <div class="row" id="wPills" style="flex-wrap:wrap;gap:6px;margin-top:10px"></div>
+    </section>
+
+    <section id="w-links" class="card card--sage">
+      <div class="card-h"><h2>Quick links</h2><button class="link" id="wLinksEdit">Edit</button></div>
+      <div id="wLinks"></div>
+    </section>
+
+    <section id="w-rhythm" class="card card--mauve">
+      <div class="card-h"><h2>Recurring rhythm</h2><span class="row" style="gap:10px"><span class="sub">Tap a step when it's done · dots = last 8</span><button class="link" id="wRecEdit">Edit</button></span></div>
+      <div id="wRhythm"></div>
+    </section>
+
+    <section id="w-board" class="card">
+      <div class="card-h" style="flex-wrap:wrap">
+        <h2>Work board</h2>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <div class="seg" id="wViewSeg"><button data-v="lanes">Board</button><button data-v="list">Table</button></div>
+          <button class="link" id="wStreamsEdit">Edit states &amp; projects</button>
+        </div>
+      </div>
+      <form class="w-add" id="wAddForm" autocomplete="off">
+        <input type="text" name="title" placeholder="Add a work to-do…" required>
+        <select name="stream" id="wAddStream"></select>
+        <input type="date" name="due" title="Due date (optional)">
+        <button class="btn btn--sm" type="submit">Add</button>
+      </form>
+      <div class="tagchips" id="wFilters" style="margin:8px 0"></div>
+      <div id="wBoardBody"></div>
+      <div class="sub" style="margin-top:6px">💼 Anything tagged <b>#work</b> in your Home brain dump lands here automatically, under “Unsorted”. Drag it into a state or project.</div>
+    </section>
+
+    <section id="w-goals" class="card">
+      <div class="card-h"><h2>Annual goals</h2><select id="wGoalYear" style="font-size:12.5px;padding:4px 9px"></select></div>
+      <div id="wGoals"></div>
+    </section>
+
+    <section id="w-crm" class="card card--terra">
+      <div class="card-h"><h2>People</h2><button class="btn btn--ghost btn--sm" id="wCrmAdd">+ Add</button></div>
+      <div class="tagchips" id="wCrmFilters" style="margin-bottom:6px"></div>
+      <div id="wCrm"></div>
+      <div class="legend">🟢 in touch · 🟡 due soon · 🔴 overdue · ⚪ not yet logged</div>
+    </section>
+
+    <section id="w-wrap" class="card">
+      <div class="card-h" style="flex-wrap:wrap">
+        <h2>End-of-week wrap-up</h2>
+        <div class="hab-nav"><button class="chip-btn" id="wWrapPrev">‹</button><span class="sub" id="wWrapLabel" style="min-width:120px;text-align:center"></span><button class="chip-btn" id="wWrapNext">›</button></div>
+      </div>
+      <div class="wrap-grid">
+        <div>
+          <label class="fld"><span>🏆 Win of the week</span><input type="text" id="wrWin" placeholder="One line you'd be proud to repeat in a review"></label>
+          <div class="wrap-fields">
+            <label class="fld"><span>✅ Work completed</span><textarea id="wrDone" rows="5" placeholder="What got done — big and small"></textarea>
+              <button class="link" id="wrInsert" type="button">↓ Insert this week's finished tasks &amp; rhythm</button></label>
+            <label class="fld"><span>🧗 Challenges</span><textarea id="wrChal" rows="5" placeholder="What was hard, blocked, or taught you something"></textarea></label>
+            <label class="fld"><span>🎯 Goals for next week</span><textarea id="wrNext" rows="5" placeholder="The 2–4 things next week is for"></textarea></label>
+          </div>
+          <div class="sub" id="wrSaved"></div>
+        </div>
+        <div class="wrap-archive">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="label">Archive</span><button class="link" id="wrCopyAll">Copy all as text</button></div>
+          <input type="text" id="wrSearch" placeholder="Search wins, challenges…" style="width:100%;font-size:12.5px;padding:6px 10px;margin-bottom:6px">
+          <div id="wrList"></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -617,7 +777,7 @@ function defaults(){
     pomo:{date:t,sessions:0,mode:"focus",running:false,endAt:null,remaining:1500,intention:"",log:[]},
     events:[],
     habits:HABIT_SEED.map(([e,n,f])=>({id:uid(),emoji:e,name:n,freq:f,created:t,checks:{}})),
-    ritual:{}, favorites:{}, ideas:[],
+    ritual:{}, favorites:{}, ideas:[], work:workDefaults(),
     cal:{date:null,events:[],fetchedAt:null,error:null}
   };
 }
@@ -627,6 +787,7 @@ function migrate(d){
   m.settings=Object.assign({},base.settings,d.settings||{});
   m.pomo=Object.assign({},base.pomo,d.pomo||{});
   m.cal=Object.assign({},base.cal,d.cal||{});
+  m.work=Object.assign({},base.work,d.work||{});
   if(!d.version||d.version<2){
     m.tasks=(d.dump||[]).map(x=>({id:x.id||uid(),text:x.text,tag:x.tag||"personal",done:!!x.done,created:ymd(new Date(x.created||Date.now())),closedAt:x.done?todayStr():null}));
     delete m.dump;
@@ -688,6 +849,7 @@ function setTab(t,fromHash){
   ["home","content","work"].forEach(n=>$("#tab-"+n).classList.toggle("hidden",n!==t));
   $("#tab-page").classList.toggle("hidden",!isPage);
   if(isPage)showPage(t.slice(2));
+  if(t==="work"&&typeof renderWork==="function"&&S.work)renderWork();
   const h="#"+(isPage?t.slice(2):t);
   if(!fromHash&&location.hash!==h)history.replaceState(null,"",h);
 }
@@ -1396,6 +1558,357 @@ function renderMomentum(){
 }
 function renderContent(){renderKanban();renderBacklog();renderRemind();renderMomentum()}
 
+/* ================= WORK ================= */
+const W=()=>S.work;
+const WSTAT=[["todo","To do"],["doing","In progress"],["waiting","Waiting on"],["done","Done"]];
+const DOWS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const streamOf=id=>W().streams.find(x=>x.id===id);
+const streamName=id=>{const s=streamOf(id);return s?s.name:""};
+function workDefaults(){
+  const mon=ymd(mondayOf(new Date())),st=n=>({id:n.toLowerCase(),name:n});
+  const streams=[{...st("WA"),kind:"state"},{...st("IL"),kind:"state"},{...st("MO"),kind:"state"},{...st("Research"),kind:"project"},{...st("Publication"),kind:"project"}];
+  const rec=(name,cadence,o)=>Object.assign({id:uid(),created:ymd(new Date()),name,cadence,dow:null,day:25,anchor:mon,steps:["Done"],stream:"",link:"",checks:{}},o);
+  return {streams,view:"lanes",filter:"all",tasks:[],goals:{},contacts:[],wraps:{},mm:{},links:[],
+    recurring:[
+      rec("Monday Motivators","weekly",{dow:1,steps:["Draft","Post"]}),
+      rec("1:1 with Director","weekly",{steps:["Prep","Meet"]}),
+      rec("Weekly 2:1","weekly",{steps:["Meet"]}),
+      rec("Key stakeholder meeting","biweekly",{dow:null,anchor:mon,steps:["Attend","Report out"]}),
+      ...["WA","IL","MO"].map(s=>rec(`Monthly status report · ${s}`,"monthly",{day:25,steps:["Submit"],stream:s.toLowerCase()}))]};
+}
+/* ---- recurring ---- */
+function occDate(r,ref){
+  const mon=mondayOf(ref);
+  if(r.cadence==="weekly"){const off=(r.dow===null||r.dow===""||r.dow===undefined)?4:((+r.dow+6)%7);return addDays(mon,off)}
+  if(r.cadence==="biweekly"){const a=parseYmd(r.anchor||ymd(mon)),sun=addDays(mon,6);let k=Math.floor(diffDays(ymd(a),ymd(sun))/14);if(k<0)k=0;
+    const base=addDays(a,14*k);if(r.dow===null||r.dow===""||r.dow===undefined)return addDays(mondayOf(base),4);return addDays(mondayOf(base),(+r.dow+6)%7)}
+  const y=ref.getFullYear(),m=ref.getMonth(),last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(+r.day||25,last));
+}
+function stepOcc(r,d,n){ // move n occurrences from d
+  if(r.cadence==="weekly")return addDays(d,7*n);
+  if(r.cadence==="biweekly")return addDays(d,14*n);
+  const t=new Date(d.getFullYear(),d.getMonth()+n,1),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return new Date(t.getFullYear(),t.getMonth(),Math.min(+r.day||25,last));
+}
+function occInfo(r,d){const k=ymd(d),c=r.checks[k]||[],n=r.steps.length,done=r.steps.filter((_,i)=>c[i]).length;return {k,d,c,n,done,full:n>0&&done===n,dd:diffDays(todayStr(),k)}}
+const ord=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+function cadenceLabel(r){
+  if(r.cadence==="monthly")return `Monthly · by the ${ord(+r.day||25)}`;
+  const d=(r.dow===null||r.dow===""||r.dow===undefined)?"by Fri":DOWS[+r.dow];
+  return (r.cadence==="weekly"?"Weekly · ":"Every other week · ")+d;
+}
+function rhythmStatus(r){
+  const cur=occInfo(r,occDate(r,new Date())),prev=occInfo(r,stepOcc(r,cur.d,-1));
+  const prevMissed=!prev.full&&prev.k>=(r.created||"0000")&&diffDays(prev.k,todayStr())<=45;
+  return {cur,prev,prevMissed};
+}
+function syncMMHabit(r,k,on){
+  if(!/motivator/i.test(r.name))return;const h=S.habits.find(x=>/motivator/i.test(x.name));if(!h)return;
+  const wk=weekKeys(mondayOf(parseYmd(k)));
+  if(on){if(!wk.some(x=>h.checks[x]))h.checks[k]=true}else wk.forEach(x=>delete h.checks[x]);
+}
+function renderRhythm(){
+  const rows=W().recurring.map(r=>({r,...rhythmStatus(r)}));
+  const rank=x=>x.cur.full?3:x.cur.dd<0?0:x.cur.dd===0?1:2;
+  rows.sort((a,b)=>rank(a)-rank(b)||a.cur.dd-b.cur.dd);
+  const html=rows.map(({r,cur,prevMissed,prev})=>{
+    let cls="",lab;
+    if(cur.full){cls="done";lab="done ✓"}
+    else if(cur.dd<0){cls="late";lab=`${-cur.dd}d overdue`}
+    else if(cur.dd===0){cls="today";lab="today"}
+    else lab=cur.dd<7?`${DOWS[cur.d.getDay()]} · in ${cur.dd}d`:`${MONTHS[cur.d.getMonth()]} ${cur.d.getDate()} · ${cur.dd}d`;
+    let hist="";for(let i=7;i>=0;i--){const o=occInfo(r,stepOcc(r,cur.d,-i));
+      const pre=o.k<(r.created||"0000")&&!o.done;hist+=`<button class="${o.full?"full":o.done?"part":""}${i===0?" cur":""}" style="${pre?"opacity:.25":""}" data-hist="${r.id}" data-k="${o.k}" title="${nicedate(o.k)} · ${o.done}/${o.n}" ${o.dd>0&&i!==0?"disabled":""}></button>`}
+    const mm=/motivator/i.test(r.name);
+    return `<div class="rrow" data-id="${r.id}">
+      <div class="rn"><b>${esc(r.name)}</b>${r.link?` <a href="${esc(r.link)}" target="_blank" rel="noopener" title="Open link">🔗</a>`:""}${mm?' <button class="mini-act" data-mm="1" title="Draft this week\'s post">✍︎ draft</button>':""}
+        <span class="sub">${cadenceLabel(r)}${r.stream?" · "+esc(streamName(r.stream)):""}</span>${prevMissed?`<span class="rwarn">Last one (${MONTHS[prev.d.getMonth()]} ${prev.d.getDate()}) wasn't closed — <button class="mini-act" data-hist="${r.id}" data-k="${prev.k}" style="color:#8E3B2B;padding:0">mark done</button></span>`:""}</div>
+      <div class="rsteps">${r.steps.map((s,i)=>`<button class="rstep${cur.c[i]?" on":""}" data-step="${i}" data-k="${cur.k}">${esc(s)}</button>`).join("")}</div>
+      <span class="rdue ${cls}">${lab}</span>
+      <div class="rhist">${hist}</div></div>`}).join("");
+  $("#wRhythm").innerHTML=html||'<div class="empty">No recurring items yet — tap Edit to add your meetings and reports.</div>';
+}
+$("#wRhythm").addEventListener("click",e=>{
+  const row=e.target.closest(".rrow");if(!row)return;const r=W().recurring.find(x=>x.id===row.dataset.id);if(!r)return;
+  if(e.target.dataset.mm){mmModal(r);return}
+  const st=e.target.closest("[data-step]"),hb=e.target.closest("[data-hist]");
+  if(st){const k=st.dataset.k,i=+st.dataset.step,c=r.checks[k]||(r.checks[k]=[]);c[i]=!c[i];
+    if(!c.some(Boolean))delete r.checks[k];const full=r.steps.every((_,j)=>(r.checks[k]||[])[j]);syncMMHabit(r,k,full);
+    save();renderWork();renderHabits();if(full)toast(`${r.name} — closed for this round. ✓`);return}
+  if(hb&&!hb.disabled){const k=hb.dataset.k,full=r.steps.every((_,j)=>(r.checks[k]||[])[j]);
+    if(full)delete r.checks[k];else r.checks[k]=r.steps.map(()=>true);syncMMHabit(r,k,!full);save();renderWork();renderHabits()}
+});
+function recEditRow(r){
+  const so=W().streams.map(s=>`<option value="${esc(s.id)}"${s.id===r.stream?" selected":""}>${esc(s.name)}</option>`).join("");
+  const dw=r.dow===null||r.dow===undefined?"":String(r.dow);
+  return `<div class="recedit" data-id="${esc(r.id||"")}">
+    <div class="rg"><input type="text" name="n" value="${esc(r.name)}" placeholder="Name, e.g. WA stakeholder call">
+      <select name="c">${["weekly","biweekly","monthly"].map(c=>`<option value="${c}"${c===r.cadence?" selected":""}>${c==="biweekly"?"every other week":c}</option>`).join("")}</select>
+      <select name="w" title="Day (weekly / biweekly)"><option value="">any day · by Fri</option>${DOWS.map((d,i)=>`<option value="${i}"${dw===String(i)?" selected":""}>${d}</option>`).join("")}</select></div>
+    <div class="rg2"><input type="text" name="s" value="${esc(r.steps.join(", "))}" placeholder="Steps, e.g. Attend, Report out" title="Steps, comma-separated">
+      <span class="row" style="gap:4px"><input type="number" name="d" value="${r.day||25}" min="1" max="31" title="Due day of month (monthly)" style="width:64px"><input type="date" name="a" value="${esc(r.anchor||"")}" title="First meeting date (every other week)"></span>
+      <span class="row" style="gap:4px"><select name="t"><option value="">No state/project</option>${so}</select><input type="text" name="l" value="${esc(r.link||"")}" placeholder="Link (optional)"></span>
+      <button type="button" class="x" data-rm>×</button></div></div>`;
+}
+$("#wRecEdit").onclick=()=>openModal({title:"Recurring rhythm",
+  body:`<p class="sub" style="margin-top:0">Weekly and every-other-week items use the day; monthly items use the due day (e.g. 25). For every-other-week, set the date of one real meeting so the cycle lines up. Steps become the buttons you tap — e.g. <i>Attend, Report out</i>.</p><div id="recRows">${W().recurring.map(recEditRow).join("")}</div><button type="button" class="btn btn--ghost btn--sm" id="recAdd">+ Add recurring item</button>`,
+  onOpen:()=>{$("#recRows").addEventListener("click",e=>{if(e.target.dataset.rm!==undefined)e.target.closest(".recedit").remove()});
+    $("#recAdd").onclick=()=>{$("#recRows").insertAdjacentHTML("beforeend",recEditRow({name:"",cadence:"weekly",dow:null,day:25,anchor:ymd(mondayOf(new Date())),steps:["Attend","Report out"],stream:"",link:""}));$$("#recRows .recedit input[name=n]").pop().focus()}},
+  onSave:()=>{let bad="";const out=$$("#recRows .recedit").map(el=>{const g=n=>el.querySelector(`[name=${n}]`).value.trim();if(!g("n"))return null;
+      const link=g("l");if(link&&!/^(https?:|mailto:|msteams:|slack:|onenote:)/i.test(link)){bad=`The link for “${g("n")}” should start with https://`;return null}
+      const old=W().recurring.find(x=>x.id===el.dataset.id);
+      return Object.assign(old||{id:uid(),checks:{},created:todayStr()},{name:g("n"),cadence:g("c"),dow:g("w")===""?null:+g("w"),day:Math.min(31,Math.max(1,+g("d")||25)),
+        anchor:g("a")||ymd(mondayOf(new Date())),steps:(g("s")||"Done").split(",").map(x=>x.trim()).filter(Boolean),stream:g("t"),link})}).filter(Boolean);
+    if(bad){alert(bad);return false}W().recurring=out;save();renderWork()}});
+/* Monday Motivators composer */
+function mmModal(r){
+  const mon=mondayOf(new Date()),k=ymd(mon),last=W().wraps[ymd(addDays(mon,-7))]||{},cur=W().mm[k]||{};
+  const firstLines=s=>(s||"").split("\n").map(x=>x.trim()).filter(Boolean).slice(0,3).join("\n");
+  const succ=cur.success??(last.win||firstLines(last.done)),mot=cur.motivation??firstLines(last.next);
+  openModal({title:`Monday Motivators · week of ${MONTHS[mon.getMonth()]} ${mon.getDate()}`,saveLabel:"Save draft",
+    body:`<p class="sub" style="margin-top:0">${last.win||last.done||last.next?"Pre-filled from last week's wrap-up — edit freely.":"Tip: fill in your Friday wrap-up and next Monday's draft writes itself."}</p>
+      <label class="fld"><span>🏆 Last week's success</span><textarea name="s" rows="4">${esc(succ)}</textarea></label>
+      <label class="fld"><span>🚀 This week's motivation</span><textarea name="m" rows="4">${esc(mot)}</textarea></label>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn btn--ghost btn--sm" id="mmCopy">Copy post</button><button type="button" class="btn btn--sm" id="mmPost">Copy &amp; mark posted</button></div>`,
+    onOpen:f=>{const text=()=>`Monday Motivators — week of ${MONTHS[mon.getMonth()]} ${mon.getDate()}\n\n🏆 Last Week's Success\n${f.s.value.trim()}\n\n🚀 This Week's Motivation\n${f.m.value.trim()}`;
+      const keep=()=>{W().mm[k]={success:f.s.value,motivation:f.m.value};save()};
+      const copy=()=>navigator.clipboard.writeText(text()).then(()=>toast("Copied — paste it into the team channel."),()=>toast("Couldn't copy automatically — select the text and copy."));
+      $("#mmCopy").onclick=()=>{keep();copy()};
+      $("#mmPost").onclick=()=>{keep();copy();const occ=ymd(occDate(r,new Date()));r.checks[occ]=r.steps.map(()=>true);syncMMHabit(r,occ,true);save();renderWork();renderHabits();dlg.close()}},
+    onSave:f=>{W().mm[k]={success:f.s.value,motivation:f.m.value};save();toast("Draft saved.")}});
+}
+/* ---- quick links ---- */
+function renderLinks(){
+  const groups={};W().links.forEach(l=>{(groups[l.group||"Links"]=groups[l.group||"Links"]||[]).push(l)});
+  $("#wLinks").innerHTML=W().links.length?Object.entries(groups).map(([g,ls])=>`<div class="qgroup"><span class="label">${esc(g)}</span><div class="qlinks">${ls.map(l=>`<a class="qlink" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.emoji||"🔗")} ${esc(l.label)}</a>`).join("")}</div></div>`).join("")
+    :`<div class="empty">Your launchpad: the team channel, each state's tracker, the status report templates, your 1:1 doc. Tap Edit to add them.</div>`;
+}
+const linkRow=l=>`<div class="hedit" style="grid-template-columns:44px 1fr 1.3fr 110px auto" data-id="${esc(l.id||"")}"><input type="text" name="e" value="${esc(l.emoji||"🔗")}" maxlength="4"><input type="text" name="n" value="${esc(l.label)}" placeholder="Label"><input type="text" name="u" value="${esc(l.url)}" placeholder="https://…"><input type="text" name="g" value="${esc(l.group||"")}" placeholder="Group" list="wLinkGroups"><button type="button" class="x" data-rm>×</button></div>`;
+$("#wLinksEdit").onclick=()=>openModal({title:"Quick links",
+  body:`<p class="sub" style="margin-top:0">Group them however you think — e.g. <i>Team</i>, <i>WA</i>, <i>Reports</i>, <i>Platforms</i>.</p><datalist id="wLinkGroups">${[...new Set(W().links.map(l=>l.group).filter(Boolean).concat(["Team","Reports","Platforms","WA","IL","MO","Research"]))].map(g=>`<option value="${esc(g)}">`).join("")}</datalist><div id="lkRows">${W().links.map(linkRow).join("")}</div><button type="button" class="btn btn--ghost btn--sm" id="lkAdd">+ Add link</button>`,
+  onOpen:()=>{$("#lkRows").addEventListener("click",e=>{if(e.target.dataset.rm!==undefined)e.target.closest(".hedit").remove()});
+    $("#lkAdd").onclick=()=>{$("#lkRows").insertAdjacentHTML("beforeend",linkRow({label:"",url:"",group:"",emoji:"🔗"}));$$("#lkRows input[name=n]").pop().focus()};
+    if(!W().links.length)$("#lkAdd").click()},
+  onSave:()=>{let bad="";const out=$$("#lkRows .hedit").map(el=>{const g=n=>el.querySelector(`[name=${n}]`).value.trim();if(!g("n")&&!g("u"))return null;
+      let u=g("u");if(u&&!/^[a-z][a-z0-9+.-]*:/i.test(u))u="https://"+u;
+      if(!g("n")||!u||!/^(https?:|mailto:|msteams:|slack:|onenote:|ms-word:|ms-excel:|ms-powerpoint:)/i.test(u)){bad=`Check “${g("n")||u}” — each link needs a label and a web address.`;return null}
+      return {id:el.dataset.id||uid(),label:g("n"),url:u,group:g("g"),emoji:g("e")}}).filter(Boolean);
+    if(bad){alert(bad);return false}W().links=out;save();renderLinks()}});
+/* ---- board ---- */
+function syncHomeWork(){
+  const t=todayStr();
+  S.tasks.forEach(h=>{if(h.tag!=="work")return;const w=W().tasks.find(x=>x.homeTaskId===h.id);
+    if(!w){if(!h.done)W().tasks.push({id:uid(),title:h.text,stream:"",status:"todo",due:"",notes:"",homeTaskId:h.id,created:h.created||t,doneAt:null});return}
+    if(h.done&&w.status!=="done"){w.status="done";w.doneAt=h.closedAt||t}
+    if(!h.done&&w.status==="done"){w.status="todo";w.doneAt=null}
+    if(w.title!==h.text)w.title=h.text});
+  W().tasks.forEach(w=>{if(w.homeTaskId&&!S.tasks.some(h=>h.id===w.homeTaskId))w.homeTaskId=null});
+}
+function setWStatus(w,st){w.status=st;w.doneAt=st==="done"?(w.doneAt||todayStr()):null;
+  if(w.homeTaskId){const h=S.tasks.find(x=>x.id===w.homeTaskId);if(h){h.done=st==="done";h.closedAt=h.done?todayStr():null}}}
+function dueBadge(w){if(!w.due||w.status==="done")return"";const d=diffDays(todayStr(),w.due);
+  return `<span class="dueb ${d<0?"late":d<=3?"soon":""}">${d<0?-d+"d late":d===0?"today":d===1?"tomorrow":MONTHS[parseYmd(w.due).getMonth()]+" "+parseYmd(w.due).getDate()}</span>`}
+const visibleDone=w=>w.status!=="done"||(w.doneAt&&diffDays(w.doneAt,todayStr())<=7);
+function wCard(w){return `<div class="wcard${w.status==="done"?" isdone":""}" draggable="true" data-id="${w.id}"><div class="wt">${esc(w.title)}</div>
+  <div class="wm">${dueBadge(w)}${w.homeTaskId?'<span title="Came from your Home brain dump">🏠</span>':""}${w.notes?`<span title="${esc(w.notes)}">📝</span>`:""}</div></div>`}
+function renderBoard(){
+  syncHomeWork();
+  const f=W().filter,view=W().view||"lanes";
+  $$("#wViewSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+  $("#wAddStream").innerHTML=`<option value="">Unsorted</option>`+W().streams.map(s=>`<option value="${esc(s.id)}"${f===s.id?" selected":""}>${esc(s.name)}</option>`).join("");
+  const open=W().tasks.filter(w=>w.status!=="done"),cnt=id=>open.filter(w=>w.stream===id).length,unsorted=W().tasks.some(w=>!w.stream&&visibleDone(w));
+  $("#wFilters").innerHTML=[["all","All"],...(unsorted?[["","📥 Unsorted"]]:[]),...W().streams.map(s=>[s.id,s.name])].map(([k,l])=>`<button class="tagchip" data-f="${esc(k)}" aria-pressed="${f===k}">${esc(l)}${k!=="all"&&cnt(k)?" · "+cnt(k):""}</button>`).join("");
+  let lanes=[...(unsorted?[{id:"",name:"📥 Unsorted",kind:"from Home / new"}]:[]),...W().streams];
+  if(f!=="all")lanes=lanes.filter(l=>l.id===f);
+  if(view==="lanes"){
+    const archived=W().tasks.filter(w=>w.status==="done"&&!visibleDone(w)).length;
+    let h=`<div class="lanes-wrap"><div class="lanes"><div></div>${WSTAT.map(([k,l])=>`<div class="lh">${l}${k==="done"&&archived?`<span title="Older than a week — see Table view">+${archived}</span>`:""}</div>`).join("")}`;
+    lanes.forEach(l=>{const ts=W().tasks.filter(w=>(w.stream||"")===l.id&&visibleDone(w));
+      h+=`<div class="lane-name">${esc(l.name)}<small>${esc(l.kind||"")} · ${ts.filter(w=>w.status!=="done").length} open</small></div>`;
+      WSTAT.forEach(([k])=>{const cs=ts.filter(w=>w.status===k).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));h+=`<div class="lcell" data-stream="${esc(l.id)}" data-status="${k}">${cs.map(wCard).join("")}</div>`})});
+    $("#wBoardBody").innerHTML=h+`</div></div>`;
+  }else{
+    const showDone=!!W().showDone;
+    let rows="";lanes.forEach(l=>{const ts=W().tasks.filter(w=>(w.stream||"")===l.id&&(showDone||w.status!=="done")).sort((a,b)=>WSTAT.findIndex(s=>s[0]===a.status)-WSTAT.findIndex(s=>s[0]===b.status)||(a.due||"9999").localeCompare(b.due||"9999"));
+      if(!ts.length)return;rows+=`<tr class="grp"><td colspan="5">${esc(l.name)} · ${ts.length}</td></tr>`+ts.map(w=>`<tr data-id="${w.id}"><td style="width:26px"><input type="checkbox" class="check" ${w.status==="done"?"checked":""}></td>
+        <td><span class="wt" contenteditable="true" style="outline:none">${esc(w.title)}</span> ${w.homeTaskId?"🏠":""}</td>
+        <td><select data-f="stream"><option value="">Unsorted</option>${W().streams.map(s=>`<option value="${esc(s.id)}"${s.id===w.stream?" selected":""}>${esc(s.name)}</option>`).join("")}</select></td>
+        <td><select data-f="status">${WSTAT.map(([k,lb])=>`<option value="${k}"${k===w.status?" selected":""}>${lb}</option>`).join("")}</select></td>
+        <td><input type="date" data-f="due" value="${esc(w.due||"")}"></td></tr>`).join("")});
+    $("#wBoardBody").innerHTML=`<label class="row sub" style="margin-bottom:6px"><input type="checkbox" class="check" id="wShowDone" ${showDone?"checked":""}> Show completed</label>`+
+      (rows?`<div class="hscroll"><table class="wtable"><tr><th></th><th>Task</th><th>State / project</th><th>Status</th><th>Due</th></tr>${rows}</table></div>`:'<div class="empty">Nothing here yet. Add a to-do above.</div>');
+    $("#wShowDone").onchange=e=>{W().showDone=e.target.checked;save();renderBoard()};
+  }
+}
+$("#wViewSeg").addEventListener("click",e=>{const v=e.target.dataset.v;if(v){W().view=v;save();renderBoard()}});
+$("#wFilters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){W().filter=b.dataset.f;save();renderBoard()}});
+$("#wAddForm").addEventListener("submit",e=>{e.preventDefault();const f=e.target;
+  W().tasks.push({id:uid(),title:f.title.value.trim(),stream:f.stream.value,status:"todo",due:f.due.value,notes:"",homeTaskId:null,created:todayStr(),doneAt:null});
+  save();f.title.value="";f.due.value="";renderWork()});
+const wb=$("#wBoardBody");
+wb.addEventListener("dragstart",e=>{const c=e.target.closest(".wcard");if(!c)return;e.dataTransfer.setData("text/plain",c.dataset.id);c.classList.add("dragging")});
+wb.addEventListener("dragend",e=>{const c=e.target.closest(".wcard");if(c)c.classList.remove("dragging");$$(".lcell.over").forEach(x=>x.classList.remove("over"))});
+wb.addEventListener("dragover",e=>{const c=e.target.closest(".lcell");if(!c)return;e.preventDefault();$$(".lcell.over").forEach(x=>x!==c&&x.classList.remove("over"));c.classList.add("over")});
+wb.addEventListener("dragleave",e=>{const c=e.target.closest(".lcell");if(c&&!c.contains(e.relatedTarget))c.classList.remove("over")});
+wb.addEventListener("drop",e=>{const c=e.target.closest(".lcell");if(!c)return;e.preventDefault();const w=W().tasks.find(x=>x.id===e.dataTransfer.getData("text/plain"));if(!w)return;
+  w.stream=c.dataset.stream;if(w.status!==c.dataset.status)setWStatus(w,c.dataset.status);save();renderWork();renderTasks();
+  if(w.status==="done")toast("Closed. That's one less loop running in the background.")});
+wb.addEventListener("click",e=>{const c=e.target.closest(".wcard");if(c)wTaskModal(c.dataset.id)});
+wb.addEventListener("change",e=>{const tr=e.target.closest("tr[data-id]");if(!tr)return;const w=W().tasks.find(x=>x.id===tr.dataset.id);
+  if(e.target.matches(".check"))setWStatus(w,e.target.checked?"done":"todo");
+  else if(e.target.dataset.f==="status")setWStatus(w,e.target.value);
+  else if(e.target.dataset.f)w[e.target.dataset.f]=e.target.value;
+  save();renderWork();renderTasks()});
+wb.addEventListener("keydown",e=>{if(e.target.matches(".wt[contenteditable]")&&e.key==="Enter"){e.preventDefault();e.target.blur()}});
+wb.addEventListener("focusout",e=>{if(!e.target.matches(".wt[contenteditable]"))return;const w=W().tasks.find(x=>x.id===e.target.closest("tr").dataset.id),v=e.target.textContent.trim();
+  if(w&&v&&v!==w.title){w.title=v;if(w.homeTaskId){const h=S.tasks.find(x=>x.id===w.homeTaskId);if(h)h.text=v}save();renderTasks()}});
+function wTaskModal(id){const w=W().tasks.find(x=>x.id===id);if(!w)return;
+  openModal({title:"Work to-do",
+    body:`<label class="fld"><span>Task</span><input type="text" name="t" value="${esc(w.title)}" required></label>
+      <div class="fgrid"><label class="fld"><span>State / project</span><select name="s"><option value="">Unsorted</option>${W().streams.map(s=>`<option value="${esc(s.id)}"${s.id===w.stream?" selected":""}>${esc(s.name)}</option>`).join("")}</select></label>
+      <label class="fld"><span>Status</span><select name="st">${WSTAT.map(([k,l])=>`<option value="${k}"${k===w.status?" selected":""}>${l}</option>`).join("")}</select></label></div>
+      <label class="fld"><span>Due</span><input type="date" name="d" value="${esc(w.due||"")}"></label>
+      <label class="fld"><span>Notes</span><textarea name="n" rows="3" placeholder="Who you're waiting on, links, next step…">${esc(w.notes||"")}</textarea></label>
+      ${w.homeTaskId?'<p class="sub">🏠 Linked to your Home brain dump — closing it here closes it there too.</p>':""}`,
+    onSave:f=>{w.title=f.t.value.trim()||w.title;w.stream=f.s.value;w.due=f.d.value;w.notes=f.n.value;setWStatus(w,f.st.value);
+      if(w.homeTaskId){const h=S.tasks.find(x=>x.id===w.homeTaskId);if(h)h.text=w.title}save();renderWork();renderTasks()},
+    onDelete:()=>{W().tasks=W().tasks.filter(x=>x!==w);if(w.homeTaskId){const h=S.tasks.find(x=>x.id===w.homeTaskId);if(h){h.done=true;h.closedAt=todayStr()}}save();renderWork();renderTasks()}});
+}
+$("#wStreamsEdit").onclick=()=>{
+  const row=s=>`<div class="hedit" style="grid-template-columns:1fr 120px auto" data-id="${esc(s.id||"")}"><input type="text" name="n" value="${esc(s.name)}" placeholder="e.g. WA or Research"><select name="k"><option value="state"${s.kind==="state"?" selected":""}>State</option><option value="project"${s.kind==="project"?" selected":""}>Project</option></select><button type="button" class="x" data-rm>×</button></div>`;
+  openModal({title:"States & projects",body:`<p class="sub" style="margin-top:0">Each one becomes a row on your board. Removing one moves its to-dos to Unsorted.</p><div id="stRows">${W().streams.map(row).join("")}</div><button type="button" class="btn btn--ghost btn--sm" id="stAdd">+ Add</button>`,
+    onOpen:()=>{$("#stRows").addEventListener("click",e=>{if(e.target.dataset.rm!==undefined)e.target.closest(".hedit").remove()});$("#stAdd").onclick=()=>{$("#stRows").insertAdjacentHTML("beforeend",row({name:"",kind:"state"}));$$("#stRows input").pop().focus()}},
+    onSave:()=>{const used=new Set();const out=$$("#stRows .hedit").map(el=>{const n=el.querySelector("[name=n]").value.trim();if(!n)return null;
+        let id=el.dataset.id||n.toLowerCase().replace(/[^a-z0-9]+/g,"-")||"s";const b=id;let i=2;while(used.has(id))id=b+"-"+i++;used.add(id);return {id,name:n,kind:el.querySelector("[name=k]").value}}).filter(Boolean);
+      const ids=new Set(out.map(s=>s.id));W().tasks.forEach(w=>{if(w.stream&&!ids.has(w.stream))w.stream=""});W().recurring.forEach(r=>{if(r.stream&&!ids.has(r.stream))r.stream=""});
+      W().contacts.forEach(c=>{if(c.stream&&!ids.has(c.stream))c.stream=""});if(!ids.has(W().filter))W().filter="all";
+      W().streams=out;save();renderWork()}});
+};
+/* ---- annual goals ---- */
+const GSTAT=["Not started","On track","At risk","Done"];
+const defaultGoalYear=()=>{const n=new Date();return String(n.getMonth()===11?n.getFullYear()+1:n.getFullYear())};
+let wGoalYear=defaultGoalYear();
+function renderWGoals(){
+  const years=new Set([...Object.keys(W().goals),String(new Date().getFullYear()),defaultGoalYear()]);
+  $("#wGoalYear").innerHTML=[...years].sort().map(y=>`<option${y===wGoalYear?" selected":""}>${y}</option>`).join("");
+  const G=W().goals[wGoalYear]||{strategy:[],pd:[]};
+  const sec=(key,title,min,max,hint)=>{const arr=G[key]||[];
+    return `<div class="gsec"><div class="gsec-h"><span class="label">${title} · ${arr.length}/${max}</span><span class="sub">${arr.length<min?`Aim for ${min}–${max}.`:hint}</span></div>
+      ${arr.map((g,i)=>`<div class="grow" data-key="${key}" data-i="${i}">
+        <div><input type="text" class="ghost-input gt" data-f="title" value="${esc(g.title)}" placeholder="${key==="pd"?"e.g. Earn a certification in…":"e.g. Publish the WA research brief"}"><input type="text" class="ghost-input gm" data-f="measure" value="${esc(g.measure||"")}" placeholder="How you'll know it's done"></div>
+        <select data-f="status" class="gst-${(g.status||"").toLowerCase().replace(/\s/g,"")}">${GSTAT.map(s=>`<option${s===g.status?" selected":""}>${s}</option>`).join("")}</select>
+        <div title="Progress ${g.progress||0}%"><input type="range" min="0" max="100" step="5" data-f="progress" value="${g.progress||0}"><div class="sub" style="text-align:center">${g.progress||0}%</div></div>
+        <div class="gq">${[0,1,2,3].map(q=>`<button data-q="${q}" class="${(g.q||[])[q]?"on":""}" title="Q${q+1} milestone hit">Q${q+1}</button>`).join("")}</div>
+        <button class="x" data-del aria-label="Remove goal">×</button></div>`).join("")}
+      ${arr.length<max?`<button class="link" data-add="${key}">+ Add ${key==="pd"?"professional development":"strategy"} goal</button>`:""}</div>`};
+  const d=diffDays(todayStr(),`${wGoalYear}-01-01`);
+  $("#wGoals").innerHTML=(d>0?`<p class="sub" style="margin:-4px 0 10px">${wGoalYear} starts in ${d} days. Draft now while this year's lessons are fresh — Q1–Q4 are milestone check-ins.</p>`:"")+
+    sec("strategy","Strategy",3,5,"Strategic and focused.")+sec("pd","Professional development",1,2,"Invest in yourself.");
+}
+$("#wGoalYear").addEventListener("change",e=>{wGoalYear=e.target.value;renderWGoals()});
+const goalAt=el=>{const r=el.closest(".grow"),G=W().goals[wGoalYear];return G[r.dataset.key][+r.dataset.i]};
+$("#wGoals").addEventListener("click",e=>{
+  const add=e.target.dataset.add;if(add){const G=W().goals[wGoalYear]||(W().goals[wGoalYear]={strategy:[],pd:[]});(G[add]=G[add]||[]).push({id:uid(),title:"",measure:"",status:"Not started",progress:0,q:[false,false,false,false]});save();renderWGoals();
+    const ins=$$(`#wGoals .grow[data-key="${add}"] .gt`);if(ins.length)ins[ins.length-1].focus();return}
+  if(e.target.dataset.del!==undefined){const r=e.target.closest(".grow");const g=goalAt(e.target);if(g.title&&!confirm("Remove this goal?"))return;W().goals[wGoalYear][r.dataset.key].splice(+r.dataset.i,1);save();renderWGoals();return}
+  const q=e.target.dataset.q;if(q!==undefined){const g=goalAt(e.target);g.q=g.q||[false,false,false,false];g.q[+q]=!g.q[+q];save();renderWGoals()}
+});
+$("#wGoals").addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;const g=goalAt(e.target);g[f]=f==="progress"?+e.target.value:e.target.value;
+  if(f==="progress"){e.target.parentNode.querySelector(".sub").textContent=e.target.value+"%"}save()});
+$("#wGoals").addEventListener("change",e=>{const f=e.target.dataset.f;if(f==="status"||f==="progress"){const g=goalAt(e.target);if(f==="progress"&&g.progress===100&&g.status!=="Done"){g.status="Done";toast("Goal complete. Write it in this week's wins. 🏆")}save();renderWGoals()}});
+/* ---- people / CRM ---- */
+let crmFilter="all",crmAll=false;
+function cInfo(c){const last=(c.log||[]).slice().sort().pop();if(!last)return {last:null,age:null,dot:"⚪",ratio:9e9};const age=diffDays(last,todayStr()),r=age/(c.cadence||30);
+  return {last,age,ratio:r,dot:r>1?"🔴":r>=.7?"🟡":"🟢"}}
+function renderCRM(){
+  const used=[...new Set(W().contacts.map(c=>c.stream).filter(Boolean))];
+  $("#wCrmFilters").innerHTML=used.length?[["all","All"],...used.map(s=>[s,streamName(s)||s])].map(([k,l])=>`<button class="tagchip" data-f="${esc(k)}" aria-pressed="${crmFilter===k}">${esc(l)}</button>`).join(""):"";
+  let cs=W().contacts.filter(c=>crmFilter==="all"||c.stream===crmFilter).map(c=>({c,...cInfo(c)})).sort((a,b)=>b.ratio-a.ratio||a.c.name.localeCompare(b.c.name));
+  const total=cs.length;if(!crmAll)cs=cs.slice(0,8);
+  $("#wCrm").innerHTML=total?`<table class="crm">${cs.map(({c,age,dot})=>`<tr data-id="${c.id}"><td class="dot" title="Every ~${c.cadence||30} days">${dot}</td>
+      <td class="nm"><b>${esc(c.name)}</b><span>${esc([c.role,streamName(c.stream)].filter(Boolean).join(" · "))}</span></td>
+      <td class="ago">${age===null?"—":age===0?"today":age+"d ago"}</td>
+      <td style="text-align:right;white-space:nowrap"><button class="ping" data-ping title="Log a touchpoint today">✓ today</button> <button class="x" data-edit title="Edit" style="font-size:13px">✎</button></td></tr>`).join("")}</table>`+
+      (total>8?`<button class="link" id="crmMore" style="margin-top:6px">${crmAll?"Show fewer":`Show all ${total}`}</button>`:"")
+    :`<div class="empty">Add the colleagues, directors and stakeholders you want to stay warm with. The dot tells you who's due a check-in.</div>`;
+  const m=$("#crmMore");if(m)m.onclick=()=>{crmAll=!crmAll;renderCRM()};
+}
+$("#wCrmFilters").addEventListener("click",e=>{const f=e.target.dataset.f;if(f){crmFilter=f;renderCRM()}});
+$("#wCrm").addEventListener("click",e=>{const tr=e.target.closest("tr[data-id]");if(!tr)return;const c=W().contacts.find(x=>x.id===tr.dataset.id);
+  if(e.target.dataset.ping!==undefined){const t=todayStr();c.log=c.log||[];if(!c.log.includes(t))c.log.push(t);save();renderCRM();toast(`Logged ${c.name}. Next check-in in about ${c.cadence||30} days.`);return}
+  if(e.target.dataset.edit!==undefined)contactModal(c.id)});
+$("#wCrmAdd").onclick=()=>contactModal(null);
+function contactModal(id){
+  const c=id?W().contacts.find(x=>x.id===id):{name:"",role:"",stream:"",cadence:30,log:[],notes:""};const last=(c.log||[]).slice().sort().pop()||"";
+  openModal({title:id?c.name:"Add a person",
+    body:`<label class="fld"><span>Name</span><input type="text" name="n" value="${esc(c.name)}" required></label>
+      <div class="fgrid"><label class="fld"><span>Role / org</span><input type="text" name="r" value="${esc(c.role)}" placeholder="Director, partner org…"></label>
+      <label class="fld"><span>State / project</span><select name="s"><option value="">—</option>${W().streams.map(s=>`<option value="${esc(s.id)}"${s.id===c.stream?" selected":""}>${esc(s.name)}</option>`).join("")}</select></label></div>
+      <div class="fgrid"><label class="fld"><span>Check in every</span><select name="k">${[7,14,30,60,90,180].map(d=>`<option value="${d}"${+c.cadence===d?" selected":""}>${d<30?d/7+" week"+(d>7?"s":""):d===30?"month":d/30+" months"}</option>`).join("")}</select></label>
+      <label class="fld"><span>Last contacted</span><input type="date" name="l" value="${esc(last)}"></label></div>
+      <label class="fld"><span>Notes</span><textarea name="o" rows="3" placeholder="What you last talked about, what they care about…">${esc(c.notes||"")}</textarea></label>
+      ${(c.log||[]).length?`<p class="sub">Touchpoints: ${(c.log||[]).slice().sort().reverse().slice(0,8).map(nicedate).join(" · ")}</p>`:""}`,
+    onSave:f=>{const v={name:f.n.value.trim(),role:f.r.value.trim(),stream:f.s.value,cadence:+f.k.value,notes:f.o.value};
+      const t=Object.assign(id?c:{id:uid(),log:[]},v);if(f.l.value&&!t.log.includes(f.l.value))t.log.push(f.l.value);
+      if(!id)W().contacts.push(t);save();renderCRM()},
+    onDelete:id?()=>{W().contacts=W().contacts.filter(x=>x!==c);save();renderCRM()}:null});
+}
+/* ---- wrap-up diary ---- */
+let wrapWeek=ymd(mondayOf(new Date()));
+const wrapOf=k=>W().wraps[k]||{};
+function renderWrap(){
+  const mon=parseYmd(wrapWeek),fri=addDays(mon,4),w=wrapOf(wrapWeek),cur=wrapWeek===ymd(mondayOf(new Date()));
+  $("#wWrapLabel").textContent=(cur?"This week · ":"")+`${MONTHS[mon.getMonth()]} ${mon.getDate()}–${MONTHS[fri.getMonth()]} ${fri.getDate()}`;
+  $("#wWrapNext").disabled=cur;
+  [["wrWin","win"],["wrDone","done"],["wrChal","chal"],["wrNext","next"]].forEach(([el,k])=>{if(document.activeElement!==$("#"+el))$("#"+el).value=w[k]||""});
+  $("#wrSaved").textContent=w.updated?`Saved ${new Date(w.updated).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"})}`:"Saves as you type.";
+  const q=($("#wrSearch").value||"").toLowerCase();
+  const ks=Object.keys(W().wraps).filter(k=>{const x=W().wraps[k];return [x.win,x.done,x.chal,x.next].some(Boolean)&&(!q||[x.win,x.done,x.chal,x.next].join(" ").toLowerCase().includes(q))}).sort().reverse();
+  $("#wrList").innerHTML=ks.length?ks.map(k=>{const x=W().wraps[k],d=parseYmd(k);return `<button class="wr-item${k===wrapWeek?" cur":""}" data-k="${k}"><b>Week of ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</b>${esc((x.win||x.done||x.chal||"").split("\n")[0].slice(0,90))}</button>`}).join("")
+    :`<div class="empty">${q?"No matches.":"Your wrap-ups collect here — a ready-made record of wins for reviews and growth conversations."}</div>`;
+}
+let wrapT=null;
+[["wrWin","win"],["wrDone","done"],["wrChal","chal"],["wrNext","next"]].forEach(([el,k])=>$("#"+el).addEventListener("input",e=>{
+  const w=W().wraps[wrapWeek]||(W().wraps[wrapWeek]={});w[k]=e.target.value;w.updated=Date.now();save();clearTimeout(wrapT);wrapT=setTimeout(()=>{renderWrap();renderWHead()},700)}));
+$("#wWrapPrev").onclick=()=>{wrapWeek=ymd(addDays(parseYmd(wrapWeek),-7));renderWrap()};
+$("#wWrapNext").onclick=()=>{const c=ymd(mondayOf(new Date()));if(wrapWeek<c){wrapWeek=ymd(addDays(parseYmd(wrapWeek),7));renderWrap()}};
+$("#wrList").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){wrapWeek=b.dataset.k;renderWrap()}});
+$("#wrSearch").addEventListener("input",renderWrap);
+$("#wrInsert").onclick=()=>{
+  const mon=parseYmd(wrapWeek),from=wrapWeek,to=ymd(addDays(mon,6)),lines=[];
+  W().tasks.filter(w=>w.status==="done"&&w.doneAt&&w.doneAt>=from&&w.doneAt<=to).forEach(w=>lines.push(`- ${w.title}${w.stream?" ("+streamName(w.stream)+")":""}`));
+  W().recurring.forEach(r=>{Object.keys(r.checks).forEach(k=>{if(k>=from&&k<=to&&r.steps.every((_,i)=>r.checks[k][i]))lines.push(`- ${r.name} ✓`)})});
+  if(!lines.length){toast("Nothing marked done on the board or rhythm for this week yet.");return}
+  const el=$("#wrDone"),have=new Set(el.value.split("\n").map(x=>x.trim()));const add=lines.filter(l=>!have.has(l));
+  el.value=(el.value.trim()?el.value.trim()+"\n":"")+add.join("\n");el.dispatchEvent(new Event("input"));toast(`Added ${add.length} item${add.length===1?"":"s"}.`)};
+$("#wrCopyAll").onclick=()=>{const ks=Object.keys(W().wraps).sort();if(!ks.length){toast("No wrap-ups yet.");return}
+  const txt=ks.map(k=>{const x=W().wraps[k],d=parseYmd(k);if(![x.win,x.done,x.chal,x.next].some(Boolean))return null;
+    return `## Week of ${FULLM[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}\n${x.win?`Win: ${x.win}\n`:""}\nWork completed:\n${x.done||"—"}\n\nChallenges:\n${x.chal||"—"}\n\nGoals for next week:\n${x.next||"—"}\n`}).filter(Boolean).join("\n");
+  navigator.clipboard.writeText(txt).then(()=>toast("All wrap-ups copied — paste into a doc for your review."),()=>toast("Couldn't copy automatically."))};
+/* ---- header ---- */
+function renderWHead(){
+  const now=new Date(),mon=mondayOf(now),fri=addDays(mon,4),t=todayStr(),dow=now.getDay();
+  $("#wWeekLabel").textContent=`Week of ${FULLM[mon.getMonth()]} ${mon.getDate()} – ${MONTHS[fri.getMonth()]} ${fri.getDate()}`;
+  const rs=W().recurring.map(r=>({r,...rhythmStatus(r)}));
+  const thisWeek=rs.filter(x=>x.cur.k>=ymd(mon)&&x.cur.k<=ymd(addDays(mon,6)));
+  const late=rs.filter(x=>(!x.cur.full&&x.cur.dd<0)||x.prevMissed).length,left=thisWeek.filter(x=>!x.cur.full).length;
+  const open=W().tasks.filter(w=>w.status!=="done"),overdueT=open.filter(w=>w.due&&w.due<t).length,unsorted=open.filter(w=>!w.stream).length;
+  const monthly=rs.filter(x=>x.r.cadence==="monthly"&&!x.cur.full).sort((a,b)=>a.cur.dd-b.cur.dd)[0];
+  const parts=[];
+  parts.push(left?`${left} recurring item${left>1?"s":""} still open this week.`:"Your recurring rhythm is clear for the week.");
+  if(monthly)parts.push(`${monthly.cur.dd<0?"A status report is overdue":monthly.cur.dd===0?"Status reports are due today":`Status reports due ${MONTHS[monthly.cur.d.getMonth()]} ${monthly.cur.d.getDate()} (${monthly.cur.dd} days)`}.`);
+  if(unsorted)parts.push(`${unsorted} to-do${unsorted>1?"s":""} from Home waiting to be sorted.`);
+  const wrap=wrapOf(ymd(mon));if((dow===5||dow===6||dow===0)&&![wrap.win,wrap.done].some(Boolean))parts.push("It's the end of the week — close it with your wrap-up below.");
+  $("#wLead").textContent=parts.join(" ");
+  const pills=[];
+  if(late)pills.push(`<span class="wpill red">${late} overdue</span>`);
+  if(overdueT)pills.push(`<span class="wpill red">${overdueT} late to-do${overdueT>1?"s":""}</span>`);
+  pills.push(`<span class="wpill ${left?"amber":"ok"}">${thisWeek.length-left}/${thisWeek.length} rhythm done</span>`);
+  pills.push(`<span class="wpill">${open.length} open to-do${open.length===1?"":"s"}</span>`);
+  const stale=W().contacts.filter(c=>cInfo(c).ratio>1&&cInfo(c).last).length;if(stale)pills.push(`<span class="wpill amber">${stale} ${stale===1?"person":"people"} to check in with</span>`);
+  $("#wPills").innerHTML=pills.join("");
+}
+function renderWork(){syncHomeWork();save();renderWHead();renderLinks();renderRhythm();renderBoard();renderWGoals();renderCRM();renderWrap()}
+
 /* ================= EXPORT / IMPORT ================= */
 $("#exportBtn").onclick=()=>{
   const copy=JSON.parse(JSON.stringify(S));copy.exportedAt=new Date().toISOString();
@@ -1417,7 +1930,7 @@ function init(){
   $("#bPattern").value=S.settings.breath||"box";
   showMsg(false);renderGreeting();renderGoals();renderTop3();renderDay();renderJustCap();renderTasks();
   if(S.pomo.running){if(remaining()<=0)complete();else startTick()}renderPomo();
-  breathIdle();renderRitual();renderEvents();renderHabits();renderFav();renderPrompt();renderContent();
+  breathIdle();renderRitual();renderEvents();renderHabits();renderFav();renderPrompt();renderContent();renderWork();
   syncCal(false);
 }
 let lastDay=todayStr();
